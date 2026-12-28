@@ -82,6 +82,13 @@ type Model struct {
 	BlockRedirects bool `json:"block_redirects"`
 
 	Authorization *Authorization `json:"authorization"`
+
+	CustomFlags []*LaunchCustomFlag `json:"custom_flags"`
+}
+
+type LaunchCustomFlag struct {
+	Key   string `json:"key"`
+	Value string `json:"value"`
 }
 
 type Authorization struct {
@@ -100,8 +107,8 @@ type Authorization struct {
 }
 
 type AuthorizationCredentials struct {
-	Name     string `json:"name"`     // Назва поля для авторизації
-	Value    string `json:"value"`    // Значення для заповнення поля
+	Name  string `json:"name"`  // Назва поля для авторизації
+	Value string `json:"value"` // Значення для заповнення поля
 }
 
 type BanFlags struct {

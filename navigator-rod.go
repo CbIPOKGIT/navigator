@@ -918,6 +918,10 @@ func (n *ChromeNavigator) createChromium() (string, *url.URL, error) {
 		NoSandbox(true).
 		Set("disable-web-security", "1")
 
+	for _, f := range n.Model.CustomFlags {
+		l.Set(flags.Flag(f.Key), f.Value)
+	}
+
 	proxy := n.getNavigatorProxy()
 	if proxy != nil {
 		l.Proxy(fmt.Sprintf(
@@ -972,6 +976,24 @@ func (n *ChromeNavigator) createPage(browser *rod.Browser) (page *rod.Page, err 
 	if n.Model.UserAgent != "" {
 		_ = page.SetUserAgent(&proto.NetworkSetUserAgentOverride{
 			UserAgent: n.Model.UserAgent,
+		})
+	} else {
+		page.SetUserAgent(&proto.NetworkSetUserAgentOverride{
+			UserAgent:      "Chrome/131.0.0.0",
+			AcceptLanguage: "uk-UA,uk,en-US,en",
+			Platform:       "Win32",
+			UserAgentMetadata: &proto.EmulationUserAgentMetadata{
+				Brands: []*proto.EmulationUserAgentBrandVersion{
+					{Brand: "Google Chrome", Version: "131"},
+					{Brand: "Chromium", Version: "131"},
+					{Brand: "Not_A Brand", Version: "24"},
+				},
+				FullVersion:     "131.0.0.0",
+				Platform:        "Windows",
+				PlatformVersion: "10.0.0",
+				Architecture:    "x86",
+				Mobile:          false,
+			},
 		})
 	}
 
